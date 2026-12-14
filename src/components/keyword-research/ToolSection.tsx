@@ -386,10 +386,21 @@ export default function ToolSection({
     }
   }, [inputVal, region, language, includeAlphabet, onAnalyze]);
 
+  const dispatchFeedbackCompleted = useCallback((action: string) => {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("tool_action_completed", {
+          detail: { toolSlug: "keyword-research", action },
+        })
+      );
+    }
+  }, []);
+
   const handleCopySingle = (kw: string) => {
     navigator.clipboard.writeText(kw);
     setCopiedKw(kw);
     setTimeout(() => setCopiedKw(null), 1500);
+    dispatchFeedbackCompleted("copy_keyword");
   };
 
   const handleCopyAll = () => {
@@ -397,6 +408,7 @@ export default function ToolSection({
     navigator.clipboard.writeText(text);
     setCopiedAll(true);
     setTimeout(() => setCopiedAll(false), 2000);
+    dispatchFeedbackCompleted("copy_all");
   };
 
   const handleExportCSV = () => {
@@ -414,6 +426,7 @@ export default function ToolSection({
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      dispatchFeedbackCompleted("export_csv");
       return;
     }
 
@@ -448,6 +461,7 @@ export default function ToolSection({
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    dispatchFeedbackCompleted("export_csv");
   };
 
   const renderIntentIcon = (intent: string) => {

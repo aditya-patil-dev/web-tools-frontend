@@ -20,6 +20,8 @@ interface ToolFeedbackWidgetProps {
   toolSlug: string;
   className?: string;
   onLiked?: () => void;
+  dislikeIssues?: string[];
+  featureSuggestions?: string[];
 }
 
 const COMMON_DISLIKE_ISSUES = [
@@ -44,6 +46,8 @@ export default function ToolFeedbackWidget({
   toolSlug,
   className = '',
   onLiked,
+  dislikeIssues = COMMON_DISLIKE_ISSUES,
+  featureSuggestions = COMMON_FEATURE_SUGGESTIONS,
 }: ToolFeedbackWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [state, setState] = useState<'initial' | 'positive_suggest' | 'disliked' | 'submitted'>('initial');
@@ -375,7 +379,7 @@ export default function ToolFeedbackWidget({
 
             {/* Quick feature suggestion chips */}
             <div className={styles.chipsContainer}>
-              {COMMON_FEATURE_SUGGESTIONS.map((chip) => {
+              {featureSuggestions.map((chip) => {
                 const active = positiveChips.includes(chip);
                 return (
                   <button
@@ -457,7 +461,7 @@ export default function ToolFeedbackWidget({
 
             {/* Quick chips with Lucide check icon */}
             <div className={styles.chipsContainer}>
-              {COMMON_DISLIKE_ISSUES.map((issue) => {
+              {dislikeIssues.map((issue) => {
                 const active = selectedChips.includes(issue);
                 return (
                   <button
