@@ -9,6 +9,8 @@ export interface AuthUser {
   full_name: string;
   email: string;
   role: string;
+  permissions?: string[];
+  plan_tier?: string;
   workspace: {
     id: string;
     name: string;

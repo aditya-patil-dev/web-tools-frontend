@@ -27,7 +27,7 @@ export async function proxy(req: NextRequest) {
     if (token) {
       try {
         const { payload } = await jwtVerify(token, JWT_SECRET);
-        if (["admin", "support"].includes(payload.role as string)) {
+        if (["admin", "support", "super_admin"].includes(payload.role as string)) {
           return NextResponse.redirect(new URL("/admin", req.url));
         }
       } catch {
@@ -37,19 +37,75 @@ export async function proxy(req: NextRequest) {
     return response;
   }
 
-  // 3. Admin Authentication check for /admin routes only (excludes /admin-login)
+  // ---------------------------------------------------------------------------
+  // 3. Customer Authentication check for /account & /seo/projects
+  // ---------------------------------------------------------------------------
+  const isCustomerProtected =
+    pathname === "/account" ||
+    pathname.startsWith("/account/") ||
+    pathname === "/seo/projects" ||
+    pathname.startsWith("/seo/projects/");
+
+  if (isCustomerProtected) {
+    const token = req.cookies.get("auth_token")?.value;
+
+    if (!token) {
+      const loginUrl = new URL("/login", req.url);
+      loginUrl.searchParams.set("redirect", pathname + (req.nextUrl.search || ""));
+      return NextResponse.redirect(loginUrl);
+    }
+
+    try {
+      if (JWT_SECRET && JWT_SECRET.length > 0) {
+        await jwtVerify(token, JWT_SECRET);
+      }
+    } catch {
+      const redirectResponse = NextResponse.redirect(new URL("/login", req.url));
+      redirectResponse.cookies.delete("auth_token");
+      redirectResponse.cookies.delete("auth_user");
+      return redirectResponse;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. Customer reverse-redirect: if already logged in and visits /login or /signup
+  // ---------------------------------------------------------------------------
+  if (pathname === "/login" || pathname === "/signup") {
+    const token = req.cookies.get("auth_token")?.value;
+    if (token) {
+      try {
+        if (JWT_SECRET && JWT_SECRET.length > 0) {
+          await jwtVerify(token, JWT_SECRET);
+        }
+        const redirectParam = searchParams.get("redirect");
+        const target = redirectParam || "/seo/tools/keyword-research";
+        return NextResponse.redirect(new URL(target, req.url));
+      } catch {
+        // Token invalid, allow access to login/signup
+      }
+    }
+    return response;
+  }
+
+  // ---------------------------------------------------------------------------
+  // 5. Admin Authentication check for /admin routes only (excludes /admin-login)
+  // ---------------------------------------------------------------------------
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     const token = req.cookies.get("admin_token")?.value;
 
     if (!token) {
-      return NextResponse.redirect(new URL("/admin-login", req.url));
+      const loginUrl = new URL("/admin-login", req.url);
+      loginUrl.searchParams.set("redirect", pathname + (req.nextUrl.search || ""));
+      return NextResponse.redirect(loginUrl);
     }
 
     try {
       const { payload } = await jwtVerify(token, JWT_SECRET);
 
-      if (!["admin", "support"].includes(payload.role as string)) {
-        return NextResponse.redirect(new URL("/admin-login", req.url));
+      if (!["admin", "support", "super_admin"].includes(payload.role as string)) {
+        const loginUrl = new URL("/admin-login", req.url);
+        loginUrl.searchParams.set("redirect", pathname + (req.nextUrl.search || ""));
+        return NextResponse.redirect(loginUrl);
       }
     } catch {
       const redirectResponse = NextResponse.redirect(new URL("/admin-login", req.url));

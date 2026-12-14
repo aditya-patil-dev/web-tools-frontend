@@ -1,0 +1,577 @@
+/* src/components/keyword-research/KeywordToolShowcase.module.css */
+
+.section {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
+  padding: 5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff6b35;
+  background: rgba(255, 107, 53, 0.08);
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 107, 53, 0.25);
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  margin-bottom: 0.85rem;
+  line-height: 1.18;
+}
+
+.titleAccent {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff5722 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.desc {
+  font-size: 1.05rem;
+  color: #64748b;
+  line-height: 1.65;
+}
+
+/* ── Interactive Launch Bar Card ── */
+.launchCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.35rem;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(226, 232, 240, 0.8);
+  margin-bottom: 2.75rem;
+}
+
+.launchMainRow {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.inputWrap {
+  flex: 1;
+  min-width: 280px;
+  position: relative;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 1.15rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.85rem;
+  padding: 0.9rem 1rem 0.9rem 3.1rem;
+  font-size: 1rem;
+  color: #0f172a;
+  outline: none;
+  background: #ffffff;
+  transition: all 200ms ease;
+}
+
+.input:focus {
+  border-color: rgba(255, 107, 53, 0.7);
+  box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.12);
+}
+
+.selectsGroup {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.launchBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff5722 100%);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-size: 0.96rem;
+  font-weight: 700;
+  padding: 0.9rem 2.2rem;
+  border-radius: 0.85rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(255, 107, 53, 0.35);
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.launchBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.45);
+}
+
+.launchBtn:active {
+  transform: scale(0.98);
+}
+
+.launchOptionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.quickSeedsWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.quickSeedsLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.seedChip {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.seedChip:hover {
+  background: rgba(255, 107, 53, 0.08);
+  border-color: rgba(255, 107, 53, 0.3);
+  color: #ff6b35;
+  transform: translateY(-1px);
+}
+
+.accessNote {
+  font-size: 0.82rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ── Interactive Feature Mockup Showcase ── */
+.showcaseCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  margin-bottom: 3.5rem;
+}
+
+.showcaseTopBar {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 1rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.showcaseTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.showcaseDots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.showcaseDots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.showcaseLabel {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #cbd5e1;
+}
+
+.showcaseQueryBadge {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.showcaseTabsNav {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+}
+
+.showcaseTabBtn {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 180ms ease;
+  white-space: nowrap;
+}
+
+.showcaseTabBtn:hover {
+  color: #ffffff;
+}
+
+.showcaseTabBtnActive {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.showcaseBody {
+  padding: 2.25rem;
+  position: relative;
+}
+
+/* Mockup Grid */
+.mockupGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.mockupCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.35rem;
+  transition: all 250ms ease;
+}
+
+.mockupCard:hover {
+  background: #ffffff;
+  border-color: rgba(255, 107, 53, 0.3);
+  box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.06);
+}
+
+.mockupCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.mockupCardTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mockupValue {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+
+.mockupMeta {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.intentBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.kdDonut {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.kdScore {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #10b981;
+}
+
+/* Sample Table Preview inside Showcase */
+.sampleTableWrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+
+.sampleTableHead {
+  background: #f1f5f9;
+  padding: 0.75rem 1.25rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.sampleTableRow {
+  padding: 0.85rem 1.25rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  align-items: center;
+  font-size: 0.88rem;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 150ms ease;
+}
+
+.sampleTableRow:hover {
+  background: #f8fafc;
+}
+
+.sampleKw {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.sampleOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.95) 60%, #ffffff 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.5rem;
+}
+
+.unlockCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  padding: 0.85rem 1.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  transition: all 200ms ease;
+}
+
+.unlockCtaBtn:hover {
+  background: #1e293b;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.2);
+}
+
+/* ── Conversion Banner Bar ── */
+.ctaBanner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-radius: 1.5rem;
+  padding: 3rem 2.5rem;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  box-shadow: 0 20px 50px -10px rgba(15, 23, 42, 0.2);
+}
+
+.ctaBannerLeft {
+  max-width: 600px;
+}
+
+.ctaBannerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff6b35;
+  background: rgba(255, 107, 53, 0.15);
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  margin-bottom: 0.85rem;
+}
+
+.ctaBannerTitle {
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
+  color: #ffffff;
+}
+
+.ctaBannerDesc {
+  font-size: 0.96rem;
+  color: #94a3b8;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.ctaBannerPerks {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.ctaBannerPerks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ctaBannerRight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 260px;
+}
+
+.primarySignupBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff5722 100%);
+  color: #ffffff;
+  padding: 0.95rem 1.85rem;
+  border-radius: 0.85rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4);
+  transition: all 250ms ease;
+}
+
+.primarySignupBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255, 107, 53, 0.5);
+}
+
+.secondaryLoginBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 200ms ease;
+}
+
+.secondaryLoginBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 3.5rem 1rem;
+  }
+  .launchMainRow {
+    flex-direction: column;
+  }
+  .selectsGroup {
+    width: 100%;
+  }
+  .launchBtn {
+    width: 100%;
+    justify-content: center;
+  }
+  .sampleTableHead,
+  .sampleTableRow {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  .sampleTableHead span:nth-child(n+4),
+  .sampleTableRow span:nth-child(n+4) {
+    display: none;
+  }
+  .ctaBanner {
+    padding: 2rem 1.5rem;
+  }
+  .ctaBannerRight {
+    width: 100%;
+  }
+}

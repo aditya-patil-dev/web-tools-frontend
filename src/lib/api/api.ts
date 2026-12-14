@@ -24,10 +24,16 @@ const apiClient: AxiosInstance = axios.create({
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     if (typeof window !== "undefined") {
-      const token = document.cookie
-        .split("; ")
-        .find((row) => row.startsWith("admin_token="))
-        ?.split("=")[1];
+      const cookies = document.cookie.split("; ");
+      const adminToken = cookies.find((row) => row.startsWith("admin_token="))?.split("=")[1];
+      const authToken = cookies.find((row) => row.startsWith("auth_token="))?.split("=")[1];
+      const currentPath = window.location.pathname;
+
+      // On admin routes, prioritize adminToken; on customer/public routes, prioritize customer authToken!
+      const isOnAdminRoute = currentPath.startsWith("/admin") && currentPath !== "/admin-login";
+      const token = isOnAdminRoute
+        ? (adminToken || authToken)
+        : (authToken || adminToken || localStorage.getItem("token"));
 
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
@@ -51,12 +57,16 @@ apiClient.interceptors.response.use(
   (response: AxiosResponse) => response,
   (error: AxiosError) => {
     if (typeof window !== "undefined" && error.response?.status === 401) {
-      // Only redirect to admin-login for admin API calls.
-      // Public tool routes (tracking, speed-test, etc.) should never
-      // redirect a regular visitor away from the page.
       const url = error.config?.url ?? "";
-      const isAdminCall = url.includes("/admin") || url.includes("/users/me");
-      if (isAdminCall) {
+      const currentPath = window.location.pathname;
+
+      // Only redirect to /admin-login if the user is actively navigating an admin route
+      // AND an actual /admin API endpoint returned 401.
+      // Never redirect for /users/me, public tools, or when already on login/auth pages.
+      const isOnAdminPage = currentPath.startsWith("/admin") && currentPath !== "/admin-login";
+      const isAdminApiCall = url.includes("/admin");
+
+      if (isOnAdminPage && isAdminApiCall) {
         window.location.href = "/admin-login";
       }
     }

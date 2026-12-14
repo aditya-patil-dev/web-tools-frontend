@@ -2,6 +2,7 @@ import "@/styles/globals.css";
 import "@/styles/public.css";
 import "@/styles/publicv2.css";
 import "@/styles/tools.css";
+import "@/styles/auth-modern.css";
 
 import Script from "next/script";
 

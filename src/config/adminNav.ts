@@ -74,6 +74,16 @@ export const ADMIN_NAV: AdminNavItem[] = [
         section: "STORE & DATA",
     },
     {
+        id: "plans",
+        label: "Plans & Access Matrix",
+        href: "/admin/plans",
+        icon: "bi-layers-fill",
+        badge: "RBAC",
+        badgeVariant: "primary",
+        match: "prefix",
+        section: "SYSTEM",
+    },
+    {
         id: "settings",
         label: "Settings",
         icon: "bi-gear-wide-connected",

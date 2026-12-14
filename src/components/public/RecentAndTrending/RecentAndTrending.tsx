@@ -7,7 +7,7 @@ import { MASTER_TOOLS, MasterTool, getTrendingTools } from "@/config/tools-regis
 import { LuFlame, LuHistory, LuArrowRight, LuSparkles } from "react-icons/lu";
 
 export default function RecentAndTrending() {
-  const [toolsToShow, setToolsToShow] = useState<MasterTool[]>([]);
+  const [toolsToShow, setToolsToShow] = useState<MasterTool[]>(() => getTrendingTools(10));
   const [isRecent, setIsRecent] = useState(false);
 
   useEffect(() => {
@@ -46,12 +46,12 @@ export default function RecentAndTrending() {
         <div className="trending-slider-label">
           {isRecent ? (
             <>
-              <LuHistory size={14} style={{ color: "#f59e0b" }} />
+              <LuHistory size={13} style={{ color: "#f59e0b" }} />
               <span>Recent:</span>
             </>
           ) : (
             <>
-              <LuFlame size={15} style={{ color: "#f59e0b" }} />
+              <LuFlame size={13} style={{ color: "#f59e0b" }} />
               <span>Trending:</span>
             </>
           )}
@@ -77,7 +77,7 @@ export default function RecentAndTrending() {
                   href={tool.href}
                   className="trending-pill-link"
                 >
-                  <DynamicIcon name={tool.icon} size={15} fallback={<LuSparkles size={14} />} />
+                  <DynamicIcon name={tool.icon} size={13} fallback={<LuSparkles size={12} />} />
                   <span>{tool.title}</span>
                   {tool.badge && (
                     <span className={`trending-pill-badge ${badgeClass}`}>

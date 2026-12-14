@@ -1,8 +1,8 @@
 // src/app/(public)/keyword-research/page.tsx
 "use client";
 
-import KeywordResearchPage from "@/components/keyword-research/KeywordResearchPage";
+import KeywordLandingPage from "@/components/keyword-research/KeywordLandingPage";
 
 export default function Page() {
-  return <KeywordResearchPage />;
+  return <KeywordLandingPage />;
 }

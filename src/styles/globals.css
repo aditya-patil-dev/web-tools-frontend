@@ -10,9 +10,11 @@
 }
 
 html {
+  font-size: 15px; /* Modern SaaS compact baseline — makes whole UI crisp and well-proportioned */
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -21,7 +23,8 @@ body {
     Cantarell, sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
-  line-height: 1.6;
+  font-size: var(--font-base);
+  line-height: 1.55;
   overflow-x: hidden;
 }
 
@@ -122,17 +125,17 @@ body {
   --radius-2xl: 1.5rem;
   --radius-full: 9999px;
 
-  /* Typography Scale */
-  --font-xs: 0.75rem;
-  --font-sm: 0.875rem;
-  --font-base: 1rem;
-  --font-lg: 1.125rem;
-  --font-xl: 1.25rem;
-  --font-2xl: 1.5rem;
-  --font-3xl: 1.875rem;
-  --font-4xl: 2.25rem;
-  --font-5xl: 3rem;
-  --font-6xl: 3.75rem;
+  /* Typography Scale — Modern SaaS Standard */
+  --font-xs: 0.733rem;   /* ~11px */
+  --font-sm: 0.84rem;    /* ~12.6px - 13px */
+  --font-base: 0.933rem; /* ~14px */
+  --font-lg: 1.05rem;    /* ~15.75px */
+  --font-xl: 1.2rem;     /* ~18px */
+  --font-2xl: 1.35rem;   /* ~20px */
+  --font-3xl: 1.6rem;    /* ~24px */
+  --font-4xl: 2rem;      /* ~30px */
+  --font-5xl: 2.5rem;    /* ~37.5px */
+  --font-6xl: 3.15rem;   /* ~47px */
 
   /* Animation Timing */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -155,27 +158,40 @@ h4,
 h5,
 h6 {
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
   color: var(--text-primary);
 }
 
 h1 {
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
   letter-spacing: -0.02em;
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.01em;
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+  letter-spacing: -0.015em;
 }
 
 h3 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  letter-spacing: -0.01em;
+}
+
+h4 {
+  font-size: var(--font-xl);
+}
+
+h5 {
+  font-size: var(--font-lg);
+}
+
+h6 {
+  font-size: var(--font-base);
 }
 
 p {
-  font-size: var(--font-lg);
-  line-height: 1.7;
+  font-size: var(--font-base);
+  line-height: 1.6;
 }
 
 a {
@@ -1707,7 +1723,7 @@ a {
   }
 
   .hero-title {
-    font-size: clamp(1.75rem, 5.5vw, 3rem);
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
   }
 }
 
@@ -2067,11 +2083,11 @@ a {
 }
 
 .hero-title {
-  font-size: clamp(1rem, 6vw, 3rem);
+  font-size: clamp(1.6rem, 3.8vw, 2.45rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  margin-bottom: var(--space-6);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-4);
 }
 
 .hero-title span {
